@@ -1,0 +1,212 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Inter:wght@300;400;500;600&display=swap');
+
+@layer base {
+  :root {
+    /* Blood & Bamboo - Hong Kong Noir Theme */
+    --background: 240 10% 4%;
+    --foreground: 40 15% 90%;
+
+    --card: 240 10% 7%;
+    --card-foreground: 40 15% 90%;
+
+    --popover: 240 10% 6%;
+    --popover-foreground: 40 15% 90%;
+
+    --primary: 0 72% 50%;
+    --primary-foreground: 40 15% 95%;
+
+    --secondary: 40 60% 50%;
+    --secondary-foreground: 240 10% 4%;
+
+    --muted: 240 8% 15%;
+    --muted-foreground: 40 10% 55%;
+
+    --accent: 185 80% 50%;
+    --accent-foreground: 240 10% 4%;
+
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 40 15% 95%;
+
+    --border: 240 8% 18%;
+    --input: 240 8% 15%;
+    --ring: 0 72% 50%;
+
+    --radius: 0.5rem;
+
+    /* Custom Blood & Bamboo tokens */
+    --gold: 40 60% 50%;
+    --gold-glow: 40 70% 60%;
+    --crimson: 0 72% 50%;
+    --crimson-deep: 0 80% 35%;
+    --neon-cyan: 185 80% 50%;
+    --neon-magenta: 320 80% 55%;
+    --smoke: 240 8% 12%;
+    --ink: 240 10% 3%;
+    
+    /* Gradients */
+    --gradient-blood: linear-gradient(135deg, hsl(0 80% 35%), hsl(0 72% 50%));
+    --gradient-gold: linear-gradient(135deg, hsl(40 50% 40%), hsl(40 70% 60%));
+    --gradient-neon: linear-gradient(135deg, hsl(185 80% 50%), hsl(320 80% 55%));
+    --gradient-dark: linear-gradient(180deg, hsl(240 10% 6%), hsl(240 10% 3%));
+    --gradient-card: linear-gradient(145deg, hsl(240 10% 9%), hsl(240 10% 5%));
+
+    /* Shadows */
+    --shadow-crimson: 0 0 30px hsl(0 72% 50% / 0.3);
+    --shadow-gold: 0 0 20px hsl(40 60% 50% / 0.3);
+    --shadow-neon: 0 0 25px hsl(185 80% 50% / 0.4);
+    --shadow-deep: 0 10px 40px hsl(0 0% 0% / 0.5);
+
+    --sidebar-background: 240 10% 6%;
+    --sidebar-foreground: 40 15% 90%;
+    --sidebar-primary: 0 72% 50%;
+    --sidebar-primary-foreground: 40 15% 95%;
+    --sidebar-accent: 240 8% 15%;
+    --sidebar-accent-foreground: 40 15% 90%;
+    --sidebar-border: 240 8% 18%;
+    --sidebar-ring: 0 72% 50%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+    font-family: 'Inter', sans-serif;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Cinzel', serif;
+    @apply tracking-wide;
+  }
+}
+
+@layer components {
+  .text-glow-crimson {
+    text-shadow: 0 0 20px hsl(var(--crimson) / 0.6);
+  }
+
+  .text-glow-gold {
+    text-shadow: 0 0 20px hsl(var(--gold) / 0.6);
+  }
+
+  .text-glow-neon {
+    text-shadow: 0 0 15px hsl(var(--neon-cyan) / 0.7);
+  }
+
+  .card-noir {
+    background: var(--gradient-card);
+    border: 1px solid hsl(var(--border));
+    box-shadow: var(--shadow-deep);
+  }
+
+  .btn-blood {
+    background: var(--gradient-blood);
+    box-shadow: var(--shadow-crimson);
+    @apply transition-all duration-300;
+  }
+
+  .btn-blood:hover {
+    box-shadow: 0 0 40px hsl(var(--crimson) / 0.5);
+    transform: translateY(-2px);
+  }
+
+  .btn-gold {
+    background: var(--gradient-gold);
+    box-shadow: var(--shadow-gold);
+    @apply transition-all duration-300;
+  }
+
+  .btn-gold:hover {
+    box-shadow: 0 0 30px hsl(var(--gold) / 0.5);
+    transform: translateY(-2px);
+  }
+
+  .border-glow-crimson {
+    border-color: hsl(var(--crimson));
+    box-shadow: inset 0 0 20px hsl(var(--crimson) / 0.1), 0 0 15px hsl(var(--crimson) / 0.2);
+  }
+
+  .border-glow-gold {
+    border-color: hsl(var(--gold));
+    box-shadow: inset 0 0 20px hsl(var(--gold) / 0.1), 0 0 15px hsl(var(--gold) / 0.2);
+  }
+
+  .neon-underline {
+    position: relative;
+  }
+
+  .neon-underline::after {
+    content: '';
+    position: absolute;
+    bottom: -4px;
+    left: 0;
+    width: 100%;
+    height: 2px;
+    background: var(--gradient-neon);
+    box-shadow: 0 0 10px hsl(var(--neon-cyan) / 0.5);
+  }
+
+  .smoke-overlay {
+    background: radial-gradient(ellipse at center, transparent 0%, hsl(var(--ink) / 0.8) 100%);
+  }
+
+  .grid-tile {
+    @apply relative transition-all duration-300 cursor-pointer;
+    background: hsl(var(--smoke));
+    border: 1px solid hsl(var(--border));
+  }
+
+  .grid-tile:hover {
+    border-color: hsl(var(--neon-cyan));
+    box-shadow: 0 0 20px hsl(var(--neon-cyan) / 0.3);
+  }
+
+  .grid-tile.controlled {
+    border-color: hsl(var(--crimson));
+    background: linear-gradient(135deg, hsl(var(--crimson) / 0.2), transparent);
+  }
+
+  .grid-tile.rival {
+    border-color: hsl(var(--neon-magenta));
+    background: linear-gradient(135deg, hsl(var(--neon-magenta) / 0.2), transparent);
+  }
+
+  .grid-tile.neutral {
+    border-color: hsl(var(--muted-foreground) / 0.3);
+  }
+}
+
+@layer utilities {
+  .animate-pulse-slow {
+    animation: pulse 3s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+  }
+
+  .animate-flicker {
+    animation: flicker 2s ease-in-out infinite;
+  }
+
+  @keyframes flicker {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.8; }
+  }
+
+  .animate-float {
+    animation: float 4s ease-in-out infinite;
+  }
+
+  @keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+  }
+
+  .bg-noise {
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.03'/%3E%3C/svg%3E");
+  }
+}
